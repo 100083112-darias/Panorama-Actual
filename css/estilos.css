@@ -1,0 +1,1732 @@
+/* =========================================================
+   PANORAMA ACTUAL
+   Proyecto ISW-306
+
+   Esta hoja controla toda la apariencia visual del sitio:
+   colores, tipografías, distribución, fotografías,
+   botones, tarjetas, tablas, formulario y diseño responsive.
+========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES GENERALES
+========================================================= */
+
+:root {
+
+    --negro: #171717;
+    --negro-suave: #252525;
+
+    --gris: #666666;
+    --gris-claro: #d8d5ce;
+
+    --fondo: #f5f3ee;
+
+    --blanco: #ffffff;
+
+    --verde: #d7ff3f;
+    --verde-oscuro: #748900;
+
+    --fuente-titulos:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+    --fuente-textos:
+        "DM Sans",
+        Arial,
+        sans-serif;
+}
+
+
+/* =========================================================
+   2. CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: var(--fondo);
+
+    color: var(--negro);
+
+    font-family: var(--fuente-textos);
+
+    line-height: 1.6;
+}
+
+
+a {
+    color: inherit;
+
+    text-decoration: none;
+}
+
+
+img {
+    width: 100%;
+
+    display: block;
+}
+
+
+/*
+   Mantiene el contenido centrado
+   y evita que sea demasiado ancho.
+*/
+
+.container {
+    width: 88%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   3. ANIMACIÓN DE ENTRADA
+========================================================= */
+
+main {
+    animation:
+        entradaPagina 0.6s ease;
+}
+
+
+@keyframes entradaPagina {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   4. ENCABEZADO
+========================================================= */
+
+.header {
+    background-color:
+        var(--fondo);
+
+    border-bottom:
+        1px solid var(--gris-claro);
+}
+
+
+.header-top {
+    min-height: 90px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    gap: 20px;
+}
+
+
+.logo {
+    color:
+        var(--negro);
+
+    font-size:
+        24px;
+
+    font-weight:
+        700;
+
+    line-height:
+        1;
+
+    letter-spacing:
+        -1px;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.logo:hover {
+    transform:
+        translateY(-2px);
+}
+
+
+.logo span {
+    display: block;
+
+    margin-top: 5px;
+
+    color:
+        var(--verde-oscuro);
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        4px;
+}
+
+
+.edition {
+    color:
+        var(--gris);
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        2px;
+}
+
+
+/* =========================================================
+   5. MENÚ
+========================================================= */
+
+.nav {
+    border-top:
+        1px solid var(--gris-claro);
+}
+
+
+.nav-menu {
+    display: flex;
+
+    gap: 4px;
+}
+
+
+.nav-menu a {
+    padding:
+        15px 18px;
+
+    border-bottom:
+        2px solid transparent;
+
+    font-size:
+        13px;
+
+    font-weight:
+        600;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.nav-menu a:hover {
+    background-color:
+        rgba(0, 0, 0, 0.05);
+
+    border-color:
+        var(--negro);
+}
+
+
+.nav-menu a:active {
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+
+    transform:
+        translateY(2px);
+}
+
+
+.nav-menu .active {
+    border-color:
+        var(--negro);
+
+    font-weight:
+        700;
+}
+
+
+/* =========================================================
+   6. PORTADA
+
+   No agregamos espacio inferior aquí.
+
+   Esto evita que se acumule demasiado espacio
+   antes de la sección "Nuestras categorías".
+========================================================= */
+
+.hero-portada {
+    padding:
+        35px 0 0;
+}
+
+
+/* =========================================================
+   7. IMAGEN PANORÁMICA
+========================================================= */
+
+.portada-imagen {
+    width: 100%;
+
+    height: 380px;
+
+    overflow: hidden;
+
+    background-color:
+        #dddddd;
+
+    box-shadow:
+        0 16px 35px
+        rgba(0, 0, 0, 0.11);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+.portada-imagen img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position:
+        center center;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+}
+
+
+.portada-imagen:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 22px 42px
+        rgba(0, 0, 0, 0.16);
+}
+
+
+.portada-imagen:hover img {
+    transform:
+        scale(1.02);
+
+    filter:
+        brightness(0.92);
+}
+
+
+/* =========================================================
+   8. CONTENIDO DE LA PORTADA
+
+   El bloque se encuentra a 70px de la fotografía.
+
+   La sección siguiente también tendrá 70px arriba,
+   generando una separación visual equilibrada.
+========================================================= */
+
+.portada-contenido {
+    width: 100%;
+
+    margin-top:
+        70px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto;
+
+    gap:
+        70px;
+
+    align-items:
+        center;
+}
+
+
+/* =========================================================
+   9. COLUMNA DE TEXTO
+========================================================= */
+
+.portada-textos {
+    width: 100%;
+
+    max-width:
+        900px;
+
+    text-align:
+        left;
+}
+
+
+.label {
+    display: block;
+
+    margin-bottom:
+        15px;
+
+    color:
+        var(--gris);
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+}
+
+
+.portada-textos .label {
+    margin-bottom:
+        18px;
+
+    text-align:
+        left;
+}
+
+
+/* =========================================================
+   10. TÍTULO DE PORTADA
+========================================================= */
+
+.portada-textos h1 {
+    max-width:
+        850px;
+
+    margin: 0;
+
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        clamp(62px, 6vw, 94px);
+
+    font-weight:
+        600;
+
+    line-height:
+        0.95;
+
+    letter-spacing:
+        -4px;
+
+    text-align:
+        left;
+}
+
+
+.portada-textos h1 em {
+    display: block;
+
+    font-weight:
+        500;
+}
+
+
+/* =========================================================
+   11. DESCRIPCIÓN
+========================================================= */
+
+.portada-descripcion {
+    width: 100%;
+
+    max-width:
+        850px;
+
+    margin:
+        30px 0 0;
+
+    color:
+        var(--gris);
+
+    font-size:
+        16px;
+
+    line-height:
+        1.9;
+
+    text-align:
+        justify;
+}
+
+
+/* =========================================================
+   12. BOTÓN DEL LADO DERECHO
+
+   Se centra verticalmente con respecto
+   al bloque completo de texto.
+========================================================= */
+
+.portada-accion {
+    min-width:
+        200px;
+
+    display: flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+}
+
+
+.portada-accion .button {
+    white-space:
+        nowrap;
+}
+
+
+/* =========================================================
+   13. BOTONES 3D
+========================================================= */
+
+.button {
+    display:
+        inline-block;
+
+    padding:
+        14px 22px;
+
+    border:
+        none;
+
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+
+    font-family:
+        var(--fuente-textos);
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+        0 5px 0 #000000,
+        0 8px 14px
+        rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.2s ease;
+}
+
+
+.button:hover {
+    background-color:
+        var(--negro-suave);
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 7px 0 #000000,
+        0 11px 18px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+.button:active {
+    transform:
+        translateY(4px);
+
+    box-shadow:
+        0 1px 0 #000000,
+        0 3px 6px
+        rgba(0, 0, 0, 0.15);
+}
+
+
+/* Botón blanco */
+
+.button-light {
+    background-color:
+        var(--blanco);
+
+    color:
+        var(--negro);
+
+    box-shadow:
+        0 5px 0 #999999,
+        0 8px 14px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+.button-light:hover {
+    background-color:
+        #eeeeee;
+}
+
+
+/* Botón verde */
+
+.button-accent {
+    background-color:
+        var(--verde);
+
+    color:
+        var(--negro);
+
+    box-shadow:
+        0 5px 0 #7d9400,
+        0 8px 14px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+.button-accent:hover {
+    background-color:
+        #e4ff79;
+}
+
+
+/* =========================================================
+   14. SECCIONES GENERALES
+
+   La separación superior de 70px equilibra
+   la distancia respecto al bloque de portada.
+========================================================= */
+
+.section {
+    padding:
+        70px 0;
+}
+
+
+.section-title {
+    margin-bottom:
+        32px;
+}
+
+
+.section-title h2 {
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        44px;
+
+    line-height:
+        1.1;
+}
+
+
+.section-title p {
+    max-width:
+        650px;
+
+    margin-top:
+        10px;
+
+    color:
+        var(--gris);
+}
+
+
+/* =========================================================
+   15. TARJETAS DE CATEGORÍAS
+========================================================= */
+
+.articles-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        25px;
+}
+
+
+.article-card {
+    overflow: hidden;
+
+    background-color:
+        var(--blanco);
+
+    box-shadow:
+        0 5px 18px
+        rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.article-card:hover {
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 20px 35px
+        rgba(0, 0, 0, 0.14);
+}
+
+
+.article-card:active {
+    transform:
+        translateY(-2px)
+        scale(0.99);
+}
+
+
+.article-image {
+    height:
+        240px;
+
+    overflow:
+        hidden;
+
+    background-color:
+        #dddddd;
+}
+
+
+.article-image img {
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+    object-position:
+        center;
+
+    transition:
+        transform 0.45s ease,
+        filter 0.45s ease;
+}
+
+
+.article-card:hover
+.article-image img {
+    transform:
+        scale(1.06);
+
+    filter:
+        brightness(0.76);
+}
+
+
+.article-content {
+    padding:
+        25px;
+}
+
+
+.article-content span {
+    color:
+        var(--gris);
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        1.5px;
+}
+
+
+.article-content h3 {
+    margin:
+        10px 0;
+
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        27px;
+
+    line-height:
+        1.2;
+}
+
+
+.article-content p {
+    color:
+        var(--gris);
+
+    font-size:
+        14px;
+}
+
+
+/* =========================================================
+   16. SOBRE PANORAMA ACTUAL
+========================================================= */
+
+.about-preview {
+    padding:
+        65px 0;
+
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+}
+
+
+.about-preview-content {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        45px;
+}
+
+
+.about-preview h2 {
+    max-width:
+        650px;
+
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        44px;
+
+    line-height:
+        1.1;
+}
+
+
+.about-preview p {
+    max-width:
+        650px;
+
+    margin-top:
+        15px;
+
+    color:
+        #b5b5b5;
+}
+
+
+.label-light {
+    color:
+        #aaaaaa;
+}
+
+
+/* =========================================================
+   17. PÁGINAS INTERNAS
+========================================================= */
+
+.page-header {
+    padding:
+        75px 0;
+
+    border-bottom:
+        1px solid var(--gris-claro);
+}
+
+
+.page-header h1 {
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        clamp(48px, 6vw, 75px);
+
+    line-height:
+        1;
+
+    letter-spacing:
+        -2px;
+}
+
+
+.page-header p {
+    max-width:
+        700px;
+
+    margin-top:
+        20px;
+
+    color:
+        var(--gris);
+
+    font-size:
+        17px;
+
+    text-align:
+        justify;
+}
+
+
+/* =========================================================
+   18. PÁGINA LA REVISTA
+========================================================= */
+
+.about-grid {
+    display:
+        grid;
+
+    grid-template-columns:
+        1.2fr 1fr;
+
+    align-items:
+        center;
+
+    gap:
+        60px;
+}
+
+
+.about-text h2 {
+    margin-bottom:
+        20px;
+
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        42px;
+
+    line-height:
+        1.1;
+}
+
+
+.about-text p {
+    margin-bottom:
+        15px;
+
+    color:
+        var(--gris);
+
+    text-align:
+        justify;
+}
+
+
+.about-text h3 {
+    margin:
+        30px 0 10px;
+}
+
+
+.category-list {
+    margin-left:
+        20px;
+}
+
+
+.category-list li {
+    margin:
+        8px 0;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.category-list li:hover {
+    color:
+        var(--verde-oscuro);
+
+    transform:
+        translateX(5px);
+}
+
+
+.about-image {
+    overflow:
+        hidden;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.10);
+}
+
+
+.about-image img {
+    height:
+        440px;
+
+    object-fit:
+        cover;
+
+    object-position:
+        center;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+
+.about-image:hover img {
+    transform:
+        scale(1.04);
+
+    filter:
+        brightness(0.88);
+}
+
+
+/* =========================================================
+   19. TABLA
+========================================================= */
+
+.table-container {
+    overflow-x:
+        auto;
+}
+
+
+table {
+    width:
+        100%;
+
+    border-collapse:
+        collapse;
+
+    background-color:
+        var(--blanco);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.05);
+}
+
+
+th,
+td {
+    padding:
+        17px;
+
+    border:
+        1px solid var(--gris-claro);
+
+    text-align:
+        left;
+
+    font-size:
+        13px;
+}
+
+
+th {
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        1px;
+}
+
+
+tbody tr {
+    transition:
+        background-color 0.2s ease;
+}
+
+
+tbody tr:hover {
+    background-color:
+        #eef1dc;
+}
+
+
+/* =========================================================
+   20. LLAMADO A LA ACCIÓN
+========================================================= */
+
+.call-to-action {
+    margin-bottom:
+        70px;
+
+    padding:
+        45px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        30px;
+
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+}
+
+
+.call-to-action h2 {
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        40px;
+
+    line-height:
+        1.1;
+}
+
+
+/* =========================================================
+   21. CONTACTO
+========================================================= */
+
+.contact-grid {
+    display:
+        grid;
+
+    grid-template-columns:
+        0.8fr 1.2fr;
+
+    gap:
+        70px;
+}
+
+
+.contact-info h2 {
+    margin-bottom:
+        20px;
+
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        42px;
+
+    line-height:
+        1.1;
+}
+
+
+.contact-info p {
+    color:
+        var(--gris);
+
+    text-align:
+        justify;
+}
+
+
+.form-note {
+    margin-top:
+        25px;
+
+    padding-left:
+        15px;
+
+    border-left:
+        3px solid var(--verde);
+}
+
+
+.contact-image {
+    height:
+        230px;
+
+    margin-top:
+        30px;
+
+    overflow:
+        hidden;
+
+    box-shadow:
+        0 12px 25px
+        rgba(0, 0, 0, 0.10);
+}
+
+
+.contact-image img {
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+    object-position:
+        center;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+
+.contact-image:hover img {
+    transform:
+        scale(1.05);
+
+    filter:
+        brightness(0.80);
+}
+
+
+/* =========================================================
+   22. FORMULARIO
+========================================================= */
+
+.contact-form {
+    padding:
+        35px;
+
+    background-color:
+        var(--blanco);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+.form-row {
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        20px;
+}
+
+
+.contact-form label {
+    display:
+        block;
+
+    margin:
+        18px 0 7px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+}
+
+
+.contact-form input:not([type="checkbox"]),
+.contact-form select,
+.contact-form textarea {
+    width:
+        100%;
+
+    padding:
+        13px;
+
+    border:
+        1px solid var(--gris-claro);
+
+    background-color:
+        #faf9f5;
+
+    color:
+        var(--negro);
+
+    font-family:
+        var(--fuente-textos);
+
+    font-size:
+        14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline:
+        none;
+
+    border-color:
+        var(--negro);
+
+    background-color:
+        var(--blanco);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(215, 255, 63, 0.35);
+}
+
+
+.contact-form textarea {
+    resize:
+        vertical;
+}
+
+
+.checkbox {
+    display:
+        flex !important;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    font-weight:
+        400 !important;
+}
+
+
+.checkbox input {
+    accent-color:
+        var(--negro);
+
+    cursor:
+        pointer;
+}
+
+
+.contact-form .button {
+    margin-top:
+        15px;
+}
+
+
+/* =========================================================
+   23. FOOTER
+========================================================= */
+
+.footer {
+    padding:
+        55px 0 20px;
+
+    background-color:
+        var(--negro);
+
+    color:
+        var(--blanco);
+}
+
+
+.footer-content {
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    justify-content:
+        space-between;
+
+    gap:
+        40px;
+}
+
+
+.footer-content h2 {
+    font-family:
+        var(--fuente-titulos);
+
+    font-size:
+        27px;
+}
+
+
+.footer-content p {
+    margin-top:
+        8px;
+
+    color:
+        #9b9b9b;
+
+    font-size:
+        13px;
+}
+
+
+.footer-links {
+    list-style:
+        none;
+}
+
+
+.footer-links li {
+    margin-bottom:
+        8px;
+}
+
+
+.footer-links a {
+    color:
+        #dddddd;
+
+    font-size:
+        13px;
+
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+.footer-links a:hover {
+    color:
+        var(--verde);
+
+    padding-left:
+        5px;
+}
+
+
+.copyright {
+    margin-top:
+        35px;
+
+    padding-top:
+        18px;
+
+    border-top:
+        1px solid #333333;
+
+    color:
+        #777777;
+
+    font-size:
+        11px;
+}
+
+
+/* =========================================================
+   24. TABLETS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .portada-imagen {
+        height:
+            320px;
+    }
+
+
+    .portada-contenido {
+        margin-top:
+            55px;
+
+        grid-template-columns:
+            1fr auto;
+
+        gap:
+            35px;
+    }
+
+
+    .portada-textos h1 {
+        font-size:
+            60px;
+
+        letter-spacing:
+            -3px;
+    }
+
+
+    .portada-descripcion {
+        font-size:
+            15px;
+    }
+
+
+    .portada-accion {
+        min-width:
+            auto;
+    }
+
+
+    .articles-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .about-preview-content,
+    .call-to-action {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+}
+
+
+/* =========================================================
+   25. CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width:
+            90%;
+    }
+
+
+    .edition {
+        display:
+            none;
+    }
+
+
+    .header-top {
+        min-height:
+            75px;
+    }
+
+
+    .logo {
+        font-size:
+            21px;
+    }
+
+
+    .nav-menu {
+        overflow-x:
+            auto;
+    }
+
+
+    .nav-menu a {
+        padding:
+            14px 12px;
+
+        white-space:
+            nowrap;
+    }
+
+
+    /* Portada */
+
+    .hero-portada {
+        padding:
+            25px 0 0;
+    }
+
+
+    .portada-imagen {
+        height:
+            220px;
+    }
+
+
+    /*
+       En celulares los elementos se colocan
+       uno debajo del otro para evitar compresión.
+    */
+
+    .portada-contenido {
+        margin-top:
+            40px;
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            28px;
+    }
+
+
+    .portada-textos h1 {
+        font-size:
+            48px;
+
+        line-height:
+            1;
+
+        letter-spacing:
+            -2px;
+    }
+
+
+    .portada-descripcion {
+        margin-top:
+            25px;
+
+        font-size:
+            15px;
+
+        line-height:
+            1.7;
+
+        text-align:
+            left;
+    }
+
+
+    .portada-accion {
+        justify-content:
+            flex-start;
+    }
+
+
+    .section {
+        padding:
+            50px 0;
+    }
+
+
+    .articles-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .article-image {
+        height:
+            220px;
+    }
+
+
+    .section-title h2 {
+        font-size:
+            35px;
+    }
+
+
+    .about-preview h2,
+    .about-text h2,
+    .contact-info h2,
+    .call-to-action h2 {
+        font-size:
+            34px;
+    }
+
+
+    .page-header {
+        padding:
+            55px 0;
+    }
+
+
+    .page-header h1 {
+        font-size:
+            46px;
+    }
+
+
+    .page-header p,
+    .about-text p,
+    .contact-info p {
+        text-align:
+            left;
+    }
+
+
+    .about-image img {
+        height:
+            330px;
+    }
+
+
+    .form-row {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .contact-form {
+        padding:
+            25px;
+    }
+
+
+    .contact-image {
+        height:
+            200px;
+    }
+
+
+    .footer-content {
+        flex-direction:
+            column;
+    }
+
+
+    .copyright {
+        line-height:
+            1.8;
+    }
+}
