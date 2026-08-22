@@ -671,6 +671,10 @@ main {
    15. TARJETAS DE CATEGORÍAS
 ========================================================= */
 
+#categorias {
+    scroll-margin-top: 20px;
+}
+
 .articles-grid {
     display: grid;
 
